@@ -1,0 +1,263 @@
+Project Name
+
+PalmLedger — Sierra Leone–Focused Digital Business Platform
+
+SYSTEM GOAL
+
+Build a production-ready full-stack Progressive Web App (PWA) using Replit, with a real backend, database, authentication system, and secure APIs.
+
+This app must persist user data, allow secure login/logout, and expose API endpoints for all core features.
+
+This is not a demo.
+This is the foundation of a real product.
+
+TECH STACK (MANDATORY)
+
+Frontend: React + TypeScript (mobile-first)
+
+Backend: Node.js + Express (or Fastify)
+
+Database: PostgreSQL (or SQLite initially, structured for Postgres migration)
+
+ORM: Prisma
+
+Auth: JWT (access + refresh tokens)
+
+Password hashing: bcrypt
+
+API style: REST (clean, versioned: /api/v1)
+
+State management: React Context or Zustand
+
+Offline support: IndexedDB / localStorage sync strategy
+
+Deployment: Replit-native
+
+🔐 AUTHENTICATION & USER MANAGEMENT (CRITICAL)
+User Model (REQUIRED FIELDS)
+
+id (UUID)
+
+fullName
+
+phoneNumber (unique)
+
+passwordHash
+
+role (user, admin)
+
+languagePreference
+
+createdAt
+
+lastLoginAt
+
+Authentication Flow
+
+Register:
+
+Phone number + password
+
+Password hashed with bcrypt
+
+Stored securely in DB
+
+Login:
+
+Verify password hash
+
+Issue JWT access token
+
+Issue refresh token
+
+Persistent login:
+
+Tokens stored securely
+
+Logout:
+
+Token invalidation
+
+Forgot password:
+
+UI-ready flow (backend stub allowed)
+
+⚠️ NO plain-text passwords. EVER.
+
+🧠 SECURITY REQUIREMENTS (NON-NEGOTIABLE)
+API Security
+
+All protected routes require JWT authentication
+
+Role-based access control (RBAC)
+
+Input validation on every request
+
+Rate limiting on auth routes
+
+Proper HTTP status codes
+
+Centralized error handling
+
+Frontend Security
+
+No sensitive data in localStorage except tokens
+
+Secure logout clears all session data
+
+Graceful auth expiration handling
+
+Backend Discipline
+
+.env for secrets
+
+No credentials hardcoded
+
+Structured folder architecture
+
+Middleware-based auth guards
+
+If security is weak, the project is invalid.
+
+🗄️ CORE DATA MODELS (MINIMUM)
+Business
+
+id
+
+ownerId (user)
+
+businessName
+
+paymentMethodsEnabled
+
+createdAt
+
+Transactions
+
+id
+
+userId
+
+type (sale, expense)
+
+amount
+
+paymentMethod (cash, orange_money, afrimoney)
+
+date
+
+synced (boolean)
+
+Customers
+
+id
+
+userId
+
+name
+
+phoneNumber
+
+createdAt
+
+Reputation / Trust
+
+userId
+
+score
+
+lastUpdated
+
+🌐 API REQUIREMENTS
+Auth
+
+POST /api/v1/auth/register
+
+POST /api/v1/auth/login
+
+POST /api/v1/auth/logout
+
+GET /api/v1/auth/me
+
+Core APIs
+
+CRUD Transactions
+
+CRUD Customers
+
+Fetch Reports (daily / weekly / monthly)
+
+Sync offline data
+
+Fetch reputation summary
+
+All APIs must:
+
+Validate input
+
+Enforce ownership (users only access their data)
+
+Return structured JSON
+
+📱 FRONTEND UX (SUMMARY)
+
+Mobile-first PWA
+
+Offline-first behavior
+
+IndexedDB caching
+
+Sync status indicators
+
+Clear loading / empty / error states
+
+Role-aware UI
+
+⚙️ ADMIN & MANAGEMENT (BASIC BUT SECURE)
+
+Admin role (hidden from regular users)
+
+Admin-only routes
+
+Ability to:
+
+View user list
+
+Disable accounts
+
+View system health (basic)
+
+🚫 EXPLICITLY FORBIDDEN
+
+Fake authentication
+
+Local-only user storage
+
+Plain-text passwords
+
+Unprotected endpoints
+
+“Demo-only” shortcuts
+
+🧪 QUALITY BAR
+
+A user can:
+
+Register
+
+Log out
+
+Log back in
+
+See their own saved data
+
+No user can see another user’s data
+
+App works offline and syncs later
+
+Security is not optional
+
+FINAL INSTRUCTION TO REPLIT AI
+
+If any requirement above is unclear, default to security, simplicity, and correctness.
+This project is meant to scale, not impress with visuals alone.
